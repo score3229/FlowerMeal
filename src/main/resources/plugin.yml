@@ -1,0 +1,20 @@
+name: FlowerMeal
+version: '${project.version}'
+main: me.score.flowermeal.Main
+api-version: 1.17
+softdepend: [ mcMMO ]
+author: Mack Core
+description: Use bonemeal on flowers
+website: mackcore.io
+commands:
+  flowermeal:
+    description: Show info or reload the config
+    usage: /flowermeal <info|reload>
+    permission: flowermeal.reload
+permissions:
+  flowermeal.reload:
+    description: Allow the player to reload the config
+    default: op
+  flowermeal.use:
+    description: Allow the player to duplicate a flower
+    default: true

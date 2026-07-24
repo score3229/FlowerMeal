@@ -1,0 +1,82 @@
+# FlowerMeal v${project.version} - Mack Core
+
+# Config version, do not edit
+config-version: 2
+
+# Enable auto update check
+# Default: true
+enable-auto-update-check: true
+
+# Enable bStats
+# Default: true
+enable-bstats: true
+
+# Enable mcMMO support
+# Default: true
+enable-mcmmo: true
+
+# Amount of mcMMO herbalism xp gained when duplicating a flower
+# Does NOT accept decimals
+# Default: 50
+herbalism-xp-gained: 50
+
+# List of allowed game modes
+# Default: SURVIVAL
+allowed-game-modes:
+  - SURVIVAL
+
+# Set which way the flower will duplicate
+# Params:
+# - plant
+# - drop
+# - inventory
+# Default: plant
+flower-drop-style: plant
+
+# Flower drop chance
+# Accepts decimals, 0 - 100
+# Default: 30%
+flower-drop-chance: 30%
+
+# Enable dispensers using bonemeal on flowers
+# Default: true
+enable-dispensers: true
+
+# Set which way the dispenser will duplicate the flower
+# Params:
+# - plant
+# - drop
+# - inventory (into the dispenser)
+# Default: drop
+dispenser-drop-style: drop
+
+# Dispenser flower drop chance
+# Accepts decimals, 0 - 100
+# Default: 30%
+dispenser-drop-chance: 30%
+
+# Flowers that work with bonemeal (can be any block)
+# Default: all flowers
+flowers:
+  - DANDELION
+  - POPPY
+  - BLUE_ORCHID
+  - ALLIUM
+  - AZURE_BLUET
+  - RED_TULIP
+  - ORANGE_TULIP
+  - WHITE_TULIP
+  - PINK_TULIP
+  - OXEYE_DAISY
+  - CORNFLOWER
+  - LILY_OF_THE_VALLEY
+  - SUNFLOWER
+  - LILAC
+  - ROSE_BUSH
+  - PEONY
+  - TORCHFLOWER
+  - PITCHER_PLANT
+  - OPEN_EYEBLOSSOM
+  - CLOSED_EYEBLOSSOM
+  - WILDFLOWERS
+  - CACTUS_FLOWER

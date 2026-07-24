@@ -59,7 +59,7 @@ public class UseBoneMealListener implements Listener {
             if (!plugin.getConfigManager().getFlowers().contains(clickedMaterial.name()))
                 return;
 
-            // player not holding bonemeal
+            // player not holding bone meal
             if (itemStack.getType() != Material.BONE_MEAL)
                 return;
 
@@ -101,7 +101,7 @@ public class UseBoneMealListener implements Listener {
                 // get block above
                 Block blockAbove = clickedBlock.getRelative(BlockFace.UP);
 
-                // used bonemeal on top half
+                // used bone meal on top half
                 if (blockAbove.getType() != flowerMaterial) {
 
                     // spawn particles on top half of flower
@@ -114,7 +114,7 @@ public class UseBoneMealListener implements Listener {
                     world.spawnParticle(plugin.getFlowerUtils().getHappyParticle(), location, 5, 0.3, 0.3, 0.3);
                 }
 
-                // used bonemeal on bottom half
+                // used bone meal on bottom half
                 else {
 
                     // spawn particles on bottom half of flower
@@ -138,10 +138,10 @@ public class UseBoneMealListener implements Listener {
                 world.spawnParticle(plugin.getFlowerUtils().getHappyParticle(), location, 5, 0.3, 0.3, 0.3);
             }
 
-            // play bonemeal sound
+            // play bone meal sound
             world.playSound(location, Sound.ITEM_BONE_MEAL_USE, 1, 1);
 
-            // take bonemeal from player
+            // take bone meal from player
             itemStack.setAmount(itemStack.getAmount() - 1);
 
             // get random value 0 - 100

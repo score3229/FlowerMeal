@@ -4,7 +4,7 @@ main: me.score.flowermeal.Main
 api-version: 1.17
 softdepend: [ mcMMO ]
 author: Mack Core
-description: Use bonemeal on flowers
+description: Use bone meal on flowers
 website: mackcore.io
 commands:
   flowermeal:

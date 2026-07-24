@@ -11,7 +11,7 @@
 
     <name>FlowerMeal</name>
 
-    <description>Use bonemeal on flowers</description>
+    <description>Use bone meal on flowers</description>
     <properties>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

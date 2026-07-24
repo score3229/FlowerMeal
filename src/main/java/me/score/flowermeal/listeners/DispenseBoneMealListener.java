@@ -41,7 +41,7 @@ public class DispenseBoneMealListener implements Listener {
         if (!plugin.getConfigManager().getEnableDispensers())
             return;
 
-        // dispensed item isn't bonemeal
+        // dispensed item isn't bone meal
         if (event.getItem().getType() != Material.BONE_MEAL)
             return;
 
@@ -108,19 +108,19 @@ public class DispenseBoneMealListener implements Listener {
             }
         }
 
-        // play bonemeal sound
+        // play bone meal sound
         world.playSound(location, Sound.ITEM_BONE_MEAL_USE, 1, 1);
 
         // get dispenser inventory
         Inventory inventory = ((Dispenser) dispenserBlock.getState()).getInventory();
 
-        // take one bonemeal next tick, after vanilla finishes the dispense
+        // take one bone meal next tick, after vanilla finishes the dispense
         Bukkit.getScheduler().runTask(plugin, () -> {
 
             // dispenser is still there
             if (dispenserBlock.getState() instanceof Dispenser) {
 
-                // remove one bonemeal
+                // remove one bone meal
                 ((Dispenser) dispenserBlock.getState()).getInventory().removeItem(new ItemStack(Material.BONE_MEAL, 1));
             }
         });

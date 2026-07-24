@@ -38,7 +38,7 @@ flower-drop-style: plant
 # Default: 30%
 flower-drop-chance: 30%
 
-# Enable dispensers using bonemeal on flowers
+# Enable dispensers using bone meal on flowers
 # Default: true
 enable-dispensers: true
 
@@ -55,7 +55,7 @@ dispenser-drop-style: drop
 # Default: 30%
 dispenser-drop-chance: 30%
 
-# Flowers that work with bonemeal (can be any block)
+# Flowers that work with bone meal (can be any block)
 # Default: all flowers
 flowers:
   - DANDELION

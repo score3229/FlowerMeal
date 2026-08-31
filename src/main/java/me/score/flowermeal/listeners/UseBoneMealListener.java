@@ -95,7 +95,7 @@ public class UseBoneMealListener implements Listener {
             // center location in block
             location.add(0.5, 0.5, 0.5);
 
-            // two-high flower
+            // particle spawning for two-high flower
             if (isTwoHighFlower) {
 
                 // get block above
@@ -131,7 +131,7 @@ public class UseBoneMealListener implements Listener {
                 }
             }
 
-            // one-high flower
+            // particle spawning for one-high flower
             else {
 
                 // spawn particles on flower
@@ -150,54 +150,80 @@ public class UseBoneMealListener implements Listener {
             // flower drop chance is greater than random value
             if (chance < plugin.getConfigManager().getFlowerDropChance()) {
 
-                // get flower drop style
-                String flowerDropStyle = plugin.getConfigManager().getFlowerDropStyle();
+                // get configured generation method
+                String plantMethod = plugin.getConfigManager().getPlantGenerationMethod();
 
-                // drop style
-                if (flowerDropStyle.equalsIgnoreCase("drop")) {
+                // using original plugin behavior
+                if (plantMethod.equalsIgnoreCase("flowermeal")) {
 
-                    // drop flower
-                    world.dropItemNaturally(location, flower);
-                }
+                    // get flower drop style
+                    String flowerDropStyle = plugin.getConfigManager().getFlowerDropStyle();
 
-                // inventory style
-                else if (flowerDropStyle.equalsIgnoreCase("inventory")) {
+                    // drop style
+                    if (flowerDropStyle.equalsIgnoreCase("drop")) {
 
-                    // get player inventory
-                    Inventory inventory = player.getInventory();
-
-                    // inventory has a slot
-                    if (inventory.firstEmpty() != -1) {
-
-                        // add flower to empty slot
-                        inventory.addItem(flower);
+                        // drop flower
+                        world.dropItemNaturally(location, flower);
                     }
 
-                    // inventory is full
+                    // inventory style
+                    else if (flowerDropStyle.equalsIgnoreCase("inventory")) {
+
+                        // get player inventory
+                        Inventory inventory = player.getInventory();
+
+                        // inventory has a slot
+                        if (inventory.firstEmpty() != -1) {
+
+                            // add flower to empty slot
+                            inventory.addItem(flower);
+                        }
+
+                        // inventory is full
+                        else {
+
+                            // send message to player
+                            player.sendMessage("Your inventory is full, dropping the flower on the ground.");
+
+                            // drop flower
+                            world.dropItemNaturally(location, flower);
+                        }
+                    }
+
+                    // plant style
                     else {
 
-                        // send message to player
-                        player.sendMessage("Your inventory is full, dropping the flower on the ground.");
+                        // try to plant flower nearby
+                        boolean planted = plugin.getFlowerUtils().plantFlowerNearby(world, location, flowerMaterial, isTwoHighFlower);
 
-                        // drop flower
+                        // no spot found
+                        if (!planted) {
+
+                            // send message to player
+                            player.sendMessage("No spot was found, dropping the flower on the ground.");
+
+                            // drop flower
+                            world.dropItemNaturally(location, flower);
+                        }
+                    }
+                } 
+
+                // using bedrock generation
+                // i left this inside the random chance to give server owners some options, but could work outside of it
+                else if (plantMethod.equalsIgnoreCase("bedrock")) {
+
+                    // in bedrock two-high flowers drop instead of planting
+                    if (isTwoHighFlower) {
+
+                        // drop a two-high flower
                         world.dropItemNaturally(location, flower);
                     }
-                }
 
-                // plant style
-                else {
+                    // one-high flowers get planted a random amount
+                    else {
 
-                    // try to plant flower nearby
-                    boolean planted = plugin.getFlowerUtils().plantFlowerNearby(world, location, flowerMaterial, isTwoHighFlower);
-
-                    // no spot found
-                    if (!planted) {
-
-                        // send message to player
-                        player.sendMessage("No spot was found, dropping the flower on the ground.");
-
-                        // drop flower
-                        world.dropItemNaturally(location, flower);
+                        // generate the multiple scattering plants effect found in bedrock
+                        plugin.getFlowerUtils().runBedrockGeneration(clickedBlock, flowerMaterial, random);
                     }
                 }
 

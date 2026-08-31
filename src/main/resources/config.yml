@@ -25,6 +25,14 @@ herbalism-xp-gained: 50
 allowed-game-modes:
   - SURVIVAL
 
+# Set how to hanlde flower duplication
+# Choosing bedrock ignores the flower-drop-style and dispenser-drop-style flags
+# Params:
+# - flowermeal
+# - bedrock
+# Default: flowermeal
+plant-generation-method: flowermeal
+
 # Set which way the flower will duplicate
 # Params:
 # - plant

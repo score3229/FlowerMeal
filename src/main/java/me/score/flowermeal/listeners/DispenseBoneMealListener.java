@@ -135,42 +135,68 @@ public class DispenseBoneMealListener implements Listener {
         // get flower
         ItemStack flower = new ItemStack(flowerMaterial, 1);
 
-        // get dispenser drop style
-        String dropStyle = plugin.getConfigManager().getDispenserDropStyle();
+        // get configured generation method
+        String plantMethod = plugin.getConfigManager().getPlantGenerationMethod();
 
-        // plant style
-        if (dropStyle.equalsIgnoreCase("plant")) {
+        // using original plugin behavior
+        if (plantMethod.equalsIgnoreCase("flowermeal")) {
 
-            // try to plant flower nearby
-            boolean planted = plugin.getFlowerUtils().plantFlowerNearby(world, location, flowerMaterial, isTwoHighFlower);
+            // get dispenser drop style
+            String dropStyle = plugin.getConfigManager().getDispenserDropStyle();
 
-            // no spot found
-            if (!planted) {
+            // plant style
+            if (dropStyle.equalsIgnoreCase("plant")) {
+
+                // try to plant flower nearby
+                boolean planted = plugin.getFlowerUtils().plantFlowerNearby(world, location, flowerMaterial, isTwoHighFlower);
+
+                // no spot found
+                if (!planted) {
+
+                    // drop flower
+                    world.dropItemNaturally(location, flower);
+                }
+            }
+
+            // inventory style
+            else if (dropStyle.equalsIgnoreCase("inventory")) {
+
+                // add flower to the dispenser
+                HashMap<Integer, ItemStack> leftover = inventory.addItem(flower);
+
+                // dispenser is full
+                if (!leftover.isEmpty()) {
+
+                    // drop flower
+                    world.dropItemNaturally(location, flower);
+                }
+            }
+
+            // drop style
+            else {
 
                 // drop flower
                 world.dropItemNaturally(location, flower);
             }
         }
 
-        // inventory style
-        else if (dropStyle.equalsIgnoreCase("inventory")) {
+        // using bedrock generation
+        // i left this inside the random chance to give server owners some options, but could work outside of it
+        else if (plantMethod.equalsIgnoreCase("bedrock")) {
 
-            // add flower to the dispenser
-            HashMap<Integer, ItemStack> leftover = inventory.addItem(flower);
+            // in bedrock two-high flowers drop instead of planting
+            if (isTwoHighFlower) {
 
-            // dispenser is full
-            if (!leftover.isEmpty()) {
-
-                // drop flower
+                // drop a two-high flower
                 world.dropItemNaturally(location, flower);
             }
-        }
 
-        // drop style
-        else {
+            // one-high flowers get planted a random amount
+            else {
 
-            // drop flower
-            world.dropItemNaturally(location, flower);
+                // generate the multiple scattering plants effect found in bedrock
+                plugin.getFlowerUtils().runBedrockGeneration(targetBlock, flowerMaterial, random);
+            }
         }
     }
 }

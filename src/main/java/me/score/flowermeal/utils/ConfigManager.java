@@ -342,6 +342,11 @@ public class ConfigManager {
                 .collect(Collectors.toList());
     }
 
+	//how to generate the cloned flowers, options are flowermeal or bedrock
+    public String getPlantGenerationMethod() {
+        return config.getString("plant-generation-method", "flowermeal").toLowerCase();
+    }
+
     public String getFlowerDropStyle() {
         return config.getString("flower-drop-style", "plant").toLowerCase();
     }
